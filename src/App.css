@@ -1,0 +1,137 @@
+/* App Styles */
+.app {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Drawing Canvas Styles */
+.drawing-canvas-container {
+  min-height: 600px;
+}
+
+.canvas-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 600px;
+}
+
+/* Reference Image Styles */
+.reference-container {
+  min-width: 280px;
+  max-width: 400px;
+}
+
+.reference-image-container {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.reference-minimized {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 40;
+}
+
+/* Timer Styles */
+.timer-container {
+  min-width: 200px;
+  text-align: center;
+}
+
+/* Toolbar Styles */
+.toolbar {
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .toolbar > div {
+    justify-content: center;
+  }
+}
+
+/* Reference Selector Styles */
+.reference-selector {
+  backdrop-filter: blur(4px);
+}
+
+.image-grid {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 #f7fafc;
+}
+
+.image-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.image-grid::-webkit-scrollbar-track {
+  background: #f7fafc;
+  border-radius: 3px;
+}
+
+.image-grid::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+.image-grid::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* Drawing Session Layout */
+.drawing-session {
+  max-width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .drawing-session .grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .reference-container {
+    max-width: 100%;
+    min-width: 100%;
+  }
+  
+  .canvas-container {
+    min-height: 400px;
+  }
+}
+
+/* Welcome Screen */
+.welcome-screen {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Animations */
+.drawing-session {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Konva Canvas Overrides */
+.konvajs-content {
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
